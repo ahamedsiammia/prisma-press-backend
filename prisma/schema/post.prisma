@@ -1,0 +1,23 @@
+model Post {
+  id         String     @id @default(uuid())
+  title      String     @db.VarChar(255)
+  content    String?    @db.Text
+  thumbnail  String     @db.Text
+  isFeatured Boolean    @default(false)
+  status     postStatus @default(PUBLISHED)
+  tags       String[]
+  views      Int        @default(0)
+
+  authorId String
+
+  isPremium Boolean @default(false)
+
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  comments Comment[]
+
+  @@map("posts")
+}
