@@ -3,7 +3,7 @@ import { authController } from "./auth.controller";
 
 const route = Router();
 
-route.get("/login",authController.loginUser);
+route.post("/login",authController.loginUser);
 
 route.post("/refresh-token",authController.refreshToken);
 
