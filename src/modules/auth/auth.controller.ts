@@ -27,16 +27,16 @@ const loginUser =async(req:Request,res:Response)=>{
             success:true,
             statusCode:HttpStatus.OK,
             message:"User Login Successfully",
-            data:{user}
+            data:user
         })
         
     } catch (error:any) {
         response(res,{
         success : false,
         statusCode:HttpStatus.INTERNAL_SERVER_ERROR,
-        message:"User Login Not Successfully",
-        error: error.message,
-        data :[]
+        message:error.message,
+        error: error,
+        data :{}
     })
     }
 };
