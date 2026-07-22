@@ -1,19 +1,15 @@
 import cookieParser from "cookie-parser";
-import express ,{ Application, NextFunction, Request, Response } from "express";
+import express ,{ Application, Request, Response } from "express";
 import cors from "cors"
 import config from "./config";
 import prisma from "./lib/prisma";
-import  HttpStatus, { status }  from "http-status";
-import bcrypt from "bcryptjs";
 import { authRouter } from "./modules/user/user.route";
 import { authUserLogin } from "./modules/auth/auth.route";
 import { postRouter } from "./modules/posts/post.route";
 import { commentRouter } from "./modules/comments/comment.route";
 import { notFound } from "./middlewares/notFound";
-import { response } from "./utils/respose";
 import { globalErrorHandlear } from "./middlewares/globalErrorHandlear";
 import { subscriptionRoute } from "./modules/subscription/subscription.route";
-import { stripe } from "./lib/stripe";
 import { premiumRoutes } from "./modules/premium/premium.route";
 
 
