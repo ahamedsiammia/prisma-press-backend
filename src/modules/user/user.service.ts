@@ -40,8 +40,8 @@ const registerUserIntoDB = async (payload : registerUserI) =>{
             password:true
         },
         include:{
-            profile : true
-        }
+            profile : true,
+        },
     });
 
     return user
@@ -49,9 +49,17 @@ const registerUserIntoDB = async (payload : registerUserI) =>{
 
 const getMyProfileDB = async(userId : string)=>{
     const profile = await prisma.profile.findUnique({
-        where:{userId :userId}
+        where:{
+            userId :userId
+        }
+        ,include:{
+            user: {
+                omit : {
+                    password : true
+                }
+            },
+        },
     });
-
     return profile
 }
 

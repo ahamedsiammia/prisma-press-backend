@@ -49,7 +49,7 @@ const getMyProfile = async(req:Request,res:Response)=>{
             success:true,
             statusCode:HttpStatus.OK,
             message:"User Profile Retrived Successfully",
-            data :{profile}
+            data :profile
         })
         
     } catch (error:any) {
