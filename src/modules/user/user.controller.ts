@@ -21,8 +21,8 @@ const registerUser = async (req:Request,res:Response)=>{
         response(res,{
         success : false,
         statusCode:HttpStatus.INTERNAL_SERVER_ERROR,
-        message:"User Created Not Successfully",
-        error: error.message,
+        message:error.message,
+        error: error,
         data :[]
     })
 
