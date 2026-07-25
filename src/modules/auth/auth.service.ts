@@ -35,7 +35,7 @@ const loginUserIntoDB =async(payload:loginI)=>{
 
     const refreshToken = await jwtUtils.createToken (jwtPayload,config.jwt_refresh_secret as string ,config.jwt_refresh_expires_in as number);
 
-    return {accessToken:accessToken,refreshToken:refreshToken}
+    return {...jwtPayload,accessToken:accessToken,refreshToken:refreshToken}
 };
 
 
